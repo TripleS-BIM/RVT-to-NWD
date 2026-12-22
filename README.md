@@ -1,49 +1,41 @@
-# RVT to NWD – free Revit add-in
+# RVT to NWD — Revit add-in
 
-**Batch export Revit models to Navisworks NWC – and build the NWD files at the same time.**
-No Dynamo, no opening models one by one.
+Batch-export Revit models (RVT) to Navisworks NWC files and combine them into NWD files — without opening each model by hand.
+Works with **Revit 2022 – 2027**. By **Triple S**.
 
-## ⬇️ Download
+## Download
+Download **RVT_to_NWD_V.03.zip** (latest version: V.03) from this repository.
 
-**[Download RVT_to_NWD.zip](https://github.com/TripleS-BIM/RVT-to-NWD/raw/main/RVT_to_NWD.zip)**
+## Requirement: Microsoft .NET 10 SDK (free) — installed automatically
+The add-in is built on your PC so it matches your Revit version exactly. This needs the free **Microsoft .NET 10 SDK**.
+**You don't need to download it yourself:** `BUILD_AND_INSTALL.bat` checks for it, and if it's missing it asks:
 
-Works with **Revit 2022, 2023, 2024, 2025 and 2026**.
-NWD groups need **Navisworks Manage or Simulate** on the same PC.
+```
+Install it now [Y,N]?
+```
 
-## What it does
+Press **Y**. It downloads (about 200 MB) and installs automatically; Windows may ask for permission once.
+If the automatic install isn't possible, the .bat opens the download page: install **".NET SDK 10.0 – Windows x64"** and run the .bat again.
 
-- **Pick your RVT files** from a local folder or straight from **Autodesk Construction Cloud (ACC)** through the Autodesk Docs drive (Desktop Connector). Include subfolders, filter by name.
-- **Export from your coordination 3D view** – type one or more view names, the first one found in each model is used.
-- **Hide heavy categories** – only in a temporary copy, your original RVT files are never changed.
-- **NWC settings** like the Navisworks Options Editor, remembered for next time.
-- **Models open in the background** with links unloaded, then close without saving. Pop-ups are answered automatically.
-- **Export open model** – export the model you have open with one click.
-- **NWD groups** – make your groups before exporting; files already in a group turn grey so you see what is left.
-- **NWC + NWD in parallel** – each NWD starts building in Navisworks as soon as its NWC files are ready, while Revit keeps exporting the rest (up to 3 NWDs at the same time).
-- **Delete the NWC files after their NWD is created** (optional, to the Recycle Bin).
-- **Log file** with the time and result of every model.
+- It installs **next to** any .NET you already have and changes nothing else.
+- It's needed **only once**; if it's already installed, this step is skipped.
+- The .NET 10 SDK builds for every Revit version from 2022 to 2027.
 
 ## Install
+1. Unzip **RVT_to_NWD_V.03.zip** into a new folder and **close Revit**.
+2. Double-click **`BUILD_AND_INSTALL.bat`** (press **Y** if it asks to install the .NET 10 SDK).
+   It builds and installs the add-in for every Revit 2022–2027 on the PC and lists the results at the end.
+3. Start Revit and choose **"Always Load"** when asked about the add-in.
+4. The button is on Revit's **Add-Ins** tab → **RVT to NWD**.
 
-1. Download **RVT_to_NWD.zip** and unzip it into a **new** folder.
-2. Close Revit and run **BUILD_AND_INSTALL.bat**. It needs the free **.NET 8 SDK** (the installer opens the download page if it is missing) and installs for every Revit 2022–2026 found.
-3. Start Revit and click **Always Load**. The button is on the **Add-Ins** tab: **RVT to NWD**.
+Revit 2022–2024 also download a small Microsoft package the first time (internet needed).
+To remove the add-in, close Revit and run `UNINSTALL.bat`.
 
-To remove it, run **UNINSTALL.bat**.
+## What it does
+- Export many RVT files to NWC in one go. You don't need to open the models, and you can include subfolders.
+- Export settings like the Navisworks Options Editor (including linked files); your settings are remembered.
+- Hide categories you don't need, to make export faster.
+- Group NWC files and create one NWD per group, with its own name and folder. NWD creation runs while the NWC export is still going.
+- Add NWC files made by other tools, and optionally delete the NWCs after the NWD is made.
 
-## Filter tips
-
-| Type | Finds |
-|---|---|
-| `word` | names that contain the word |
-| `word1 word2` | names that contain both |
-| `!word` | leaves out names with the word |
-| `"word"` | the exact name part only |
-| `*` `?` | wildcards |
-
-## Also from Triple S
-
-- [Navisworks Coordination Tools](https://github.com/TripleS-BIM/Navisworks-Coordination-Tools) – Element Search, Select by Revit ID, Section Box Fit for Navisworks 2025–2027.
-
----
-Made by **Triple S** · Questions or ideas: tech.sabrisalah@gmail.com
+Full instructions are in `README.txt` inside the zip.
