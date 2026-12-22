@@ -6,6 +6,10 @@ Works with **Revit 2022 – 2027**. By **Triple S**.
 ## Download
 Download **RVT_to_NWD_V.03.zip** (latest version: V.03) from this repository.
 
+## Video guides
+- 📺 **How to install** (step by step, incl. the free .NET 10 SDK): https://youtu.be/G6gZSmLL3XI
+- ▶️ **How to use it** – Revit to Navisworks NWD in one click: https://youtu.be/NDwIv3QZO98
+
 ## Requirement: Microsoft .NET 10 SDK (free) — installed automatically
 The add-in is built on your PC so it matches your Revit version exactly. This needs the free **Microsoft .NET 10 SDK**.
 **You don't need to download it yourself:** `BUILD_AND_INSTALL.bat` checks for it, and if it's missing it asks:
